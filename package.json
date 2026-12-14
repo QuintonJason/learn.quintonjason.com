@@ -14,7 +14,8 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^6.4.4"
+    "astro": "^6.4.4",
+    "quebert-design-system": "^0.1.0"
   },
   "overrides": {
     "yaml": "^2.9.0"

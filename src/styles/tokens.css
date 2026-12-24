@@ -5,6 +5,12 @@
   --color-brand: var(--qds-color-brand);
   --color-brand-dark: var(--qds-color-brand-strong);
   --color-brand-strong: var(--qds-color-brand-strong);
+  /* Green behind text. --color-brand is too light for white text (2.62:1). */
+  --color-brand-fill: var(--qds-color-brand-strong);
+  --color-brand-fill-hover: color-mix(in srgb, var(--qds-color-brand-strong), black 22%);
+  --color-link-hover: var(--color-brand-fill-hover);
+  --color-brand-soft: var(--qds-color-brand-tint);
+  --color-background: var(--qds-color-surface);
   --color-ink: var(--qds-color-ink);
   --color-text: var(--qds-color-text);
   --color-muted: var(--qds-color-muted);
@@ -30,6 +36,20 @@
   --shadow-subtle: var(--qds-shadow-subtle);
   --font-sans: var(--qds-font-sans);
   --font-display: var(--qds-font-display);
+  --space-1: var(--qds-space-1);
+  --space-2: var(--qds-space-2);
+  --space-3: var(--qds-space-3);
+  --space-4: var(--qds-space-4);
+  --space-5: 1.25rem; /* not in Quebert, which goes from 4 to 6 */
+  --radius-sm: var(--qds-radius-sm);
+  --radius-md: var(--qds-radius-md);
+  --step-0: 1rem;
+  --step--1: 0.85rem;
+}
+
+/* Without this, a dark-mode computer gives light pages dark form controls. */
+:root[data-theme="light"] {
+  color-scheme: light;
 }
 
 :root[data-theme="dark"] {
@@ -37,6 +57,9 @@
   --color-brand: var(--qds-color-brand);
   --color-brand-dark: var(--qds-color-brand-hover);
   --color-brand-strong: var(--qds-color-brand-strong);
+  --color-brand-fill: var(--qds-color-brand);
+  --color-brand-fill-hover: var(--qds-color-brand-hover);
+  --color-link-hover: var(--qds-color-brand);
   --color-ink: var(--qds-color-ink);
   --color-text: var(--qds-color-text);
   --color-muted: var(--qds-color-muted);

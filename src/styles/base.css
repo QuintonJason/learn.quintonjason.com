@@ -25,7 +25,7 @@ a {
 }
 
 a:hover {
-  color: var(--color-brand);
+  color: var(--color-link-hover);
 }
 
 h1,
@@ -113,6 +113,10 @@ ol {
   top: 1rem;
   transform: translateY(-150%);
   z-index: 10;
+}
+
+.skip-link:hover {
+  color: var(--color-surface);
 }
 
 .skip-link:focus {

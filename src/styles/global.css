@@ -135,7 +135,7 @@
 
 .code-copy__button:hover,
 .code-copy__button:focus {
-  background: var(--color-brand);
+  background: var(--color-brand-fill);
   color: var(--color-inverse-text);
 }
 
@@ -231,7 +231,7 @@
 
 .site-nav-toggle:hover,
 .site-nav-toggle:focus-visible {
-  background: var(--color-brand);
+  background: var(--color-brand-fill);
   color: var(--color-inverse-text);
   outline: 3px solid var(--color-focus-ring);
   outline-offset: 2px;
@@ -444,8 +444,8 @@
 .lesson-filter:hover,
 .lesson-filter:focus,
 .lesson-filter[aria-pressed="true"] {
-  background: var(--color-brand);
-  border-color: var(--color-brand);
+  background: var(--color-brand-fill);
+  border-color: var(--color-brand-fill);
   color: var(--color-inverse-text);
 }
 
@@ -536,8 +536,8 @@
 
 .lesson-card__complete {
   align-self: start;
-  background: var(--color-brand);
-  border: 1px solid var(--color-brand);
+  background: var(--color-brand-fill);
+  border: 1px solid var(--color-brand-fill);
   border-radius: 999px;
   color: var(--color-inverse-text);
   font-size: 0.72rem;
@@ -659,7 +659,7 @@
 
 .path-list a::before {
   align-items: center;
-  background: var(--color-brand);
+  background: var(--color-brand-fill);
   block-size: 2rem;
   border-radius: 999px;
   color: var(--color-inverse-text);
@@ -755,7 +755,8 @@
 }
 
 .button--primary {
-  background: var(--color-brand);
+  background: var(--color-brand-fill);
+  border-color: var(--color-brand-fill);
   color: var(--color-inverse-text);
 }
 
@@ -764,6 +765,12 @@
   background: var(--color-brand-dark);
   border-color: var(--color-brand-dark);
   color: var(--color-surface);
+}
+
+.button--primary:hover,
+.button--primary:focus {
+  background: var(--color-brand-fill-hover);
+  border-color: var(--color-brand-fill-hover);
 }
 
 .lesson-page {
@@ -917,7 +924,7 @@
 .lesson-on-this-page a:hover,
 .lesson-on-this-page a:focus {
   border-color: var(--color-brand);
-  color: var(--color-brand);
+  color: var(--color-link-hover);
 }
 
 .lesson-progress {
@@ -1351,7 +1358,7 @@
 .a11y-lab__image {
   align-content: center;
   aspect-ratio: 16 / 9;
-  background: linear-gradient(135deg, var(--color-brand), var(--color-brand-dark));
+  background: linear-gradient(135deg, var(--color-brand-fill), var(--color-brand-fill-hover));
   border-radius: 6px;
   color: var(--color-inverse-text);
   display: grid;
@@ -1363,8 +1370,8 @@
 
 .a11y-lab__card button,
 .a11y-lab__fake-button {
-  background: var(--color-brand);
-  border: 2px solid var(--color-brand);
+  background: var(--color-brand-fill);
+  border: 2px solid var(--color-brand-fill);
   border-radius: 4px;
   color: var(--color-inverse-text);
   cursor: pointer;
@@ -1596,8 +1603,8 @@
 }
 
 .form-lab__preview button {
-  background: var(--color-brand);
-  border: 2px solid var(--color-brand);
+  background: var(--color-brand-fill);
+  border: 2px solid var(--color-brand-fill);
   border-radius: 4px;
   color: var(--color-inverse-text);
   cursor: pointer;
@@ -1611,8 +1618,8 @@
 
 .form-lab__preview button:hover,
 .form-lab__preview button:focus {
-  background: var(--color-brand-dark);
-  border-color: var(--color-brand-dark);
+  background: var(--color-brand-fill-hover);
+  border-color: var(--color-brand-fill-hover);
 }
 
 .form-lab__controls {
@@ -1718,8 +1725,8 @@
 
 .transition-lab__box {
   align-content: center;
-  background: var(--color-brand);
-  border: 2px solid var(--color-brand-dark);
+  background: var(--color-brand-fill);
+  border: 2px solid var(--color-brand-fill-hover);
   border-radius: 8px;
   color: var(--color-inverse-text);
   display: grid;
@@ -1794,8 +1801,8 @@
 
 .animation-lab__target {
   align-content: center;
-  background: var(--color-brand);
-  border: 2px solid var(--color-brand-dark);
+  background: var(--color-brand-fill);
+  border: 2px solid var(--color-brand-fill-hover);
   border-radius: 999px;
   color: var(--color-inverse-text);
   display: grid;
@@ -1881,8 +1888,8 @@
 
 .gsap-lab__item {
   align-content: center;
-  background: var(--color-brand);
-  border: 2px solid var(--color-brand-dark);
+  background: var(--color-brand-fill);
+  border: 2px solid var(--color-brand-fill-hover);
   border-radius: 8px;
   color: var(--color-inverse-text);
   display: grid;
@@ -2048,6 +2055,10 @@
   font-weight: 800;
   justify-self: start;
   padding: 0.5rem 0.7rem;
+}
+
+.nav-lab__skip:hover {
+  color: var(--color-surface);
 }
 
 .nav-lab__skip[hidden],
@@ -2480,8 +2491,8 @@
 
 .flex-playground__item {
   align-content: center;
-  background: var(--color-brand);
-  border: 2px solid var(--color-brand-dark);
+  background: var(--color-brand-fill);
+  border: 2px solid var(--color-brand-fill-hover);
   border-radius: 6px;
   color: var(--color-inverse-text);
   display: grid;
@@ -2534,7 +2545,7 @@
 
 .box-visualizer__content {
   align-content: center;
-  background: var(--color-brand);
+  background: var(--color-brand-fill);
   color: var(--color-inverse-text);
   display: grid;
   font-family: var(--font-display);
@@ -2931,7 +2942,7 @@
 .project-card__links a:hover,
 .project-card__links a:focus {
   border-color: var(--color-brand);
-  color: var(--color-brand);
+  color: var(--color-link-hover);
 }
 
 .mini-card-grid {
@@ -3173,7 +3184,7 @@
 .project-starter-kit a:hover,
 .project-starter-kit a:focus {
   border-color: var(--color-brand);
-  color: var(--color-brand);
+  color: var(--color-link-hover);
 }
 
 .project-starter-kit span {

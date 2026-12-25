@@ -5,11 +5,17 @@ const siteUrl = 'https://learn.quintonjason.com';
 
 const staticPages = [
   '/',
+  '/start-here/',
   '/modules/',
   '/lessons/',
   '/projects/',
   '/debugging/',
   '/resources/',
+  '/project-planner/',
+  '/accessibility-checklist/',
+  '/qa-checklist/',
+  '/how-to-submit/',
+  '/im-behind/',
 ];
 
 const urls = [

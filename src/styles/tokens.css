@@ -41,7 +41,7 @@
   --space-2: var(--qds-space-2);
   --space-3: var(--qds-space-3);
   --space-4: var(--qds-space-4);
-  --space-5: 1.25rem; /* not in Quebert, which goes from 4 to 6 */
+  --space-5: var(--qds-space-5);
   --radius-sm: var(--qds-radius-sm);
   --radius-md: var(--qds-radius-md);
   --step-0: 1rem;

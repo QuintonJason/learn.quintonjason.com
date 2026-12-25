@@ -25,7 +25,8 @@
   --color-code-surface: var(--qds-color-code-surface);
   --color-code-text: var(--qds-color-code-text);
   --color-header-surface: var(--qds-color-header-surface);
-  --color-focus-ring: var(--qds-color-focus-ring);
+  /* Solid, because Quebert's focus ring is too faint to see (needs 3:1). */
+  --color-focus-ring: var(--qds-color-brand-strong);
   --color-hero-glow: rgb(65 182 73 / 0.14);
   --color-grid-line: rgb(48 178 74 / 0.12);
   --color-overlay-light: rgb(255 255 255 / 0.72);
@@ -74,7 +75,7 @@
   --color-code-surface: var(--qds-color-code-surface);
   --color-code-text: var(--qds-color-code-text);
   --color-header-surface: var(--qds-color-header-surface);
-  --color-focus-ring: var(--qds-color-focus-ring);
+  --color-focus-ring: var(--qds-color-brand);
   --color-hero-glow: rgb(69 201 87 / 0.18);
   --color-grid-line: rgb(69 201 87 / 0.14);
   --color-overlay-light: rgb(244 251 245 / 0.08);

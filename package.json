@@ -12,7 +12,8 @@
     "qa": "npm run check && npm run build",
     "preview": "astro preview",
     "astro": "astro",
-    "check:contrast": "node scripts/check-contrast.mjs"
+    "check:contrast": "node scripts/check-contrast.mjs",
+    "check:a11y": "node scripts/check-a11y.mjs"
   },
   "dependencies": {
     "astro": "^6.4.4",
@@ -23,6 +24,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.9",
+    "axe-core": "^4.14.1",
     "playwright-core": "^1.66.1",
     "typescript": "^6.0.3"
   }

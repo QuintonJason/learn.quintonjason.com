@@ -10,9 +10,10 @@ Needs Node 22.12 or newer. The default on Quinton's PC is Node 20, so run `nvm u
 npm run dev              # http://localhost:4321
 npm run qa               # type check, then build
 npm run check:contrast   # needs a build first
+npm run check:a11y       # axe on every page; needs a build first
 ```
 
-There are no unit tests. Before opening a pull request, run `qa` and `check:contrast`; both also run on GitHub. **Merging to `master` deploys the live site**, so work on a branch.
+There are no unit tests. Before opening a pull request, run `qa`, `check:contrast` and `check:a11y`; all three also run on GitHub. **Merging to `master` deploys the live site**, so work on a branch.
 
 ## Where content lives
 
@@ -50,3 +51,4 @@ Some demos keep their styles in the component and others in `src/styles/global.c
 - Put `--color-brand-fill` behind text, never `--color-brand`, which is too light for white text (2.62:1).
 - Check every visual change in light and dark mode. New colors need a value in both.
 - `check:contrast` can't see text over images or gradients, or text that appears after a click. Check those by eye.
+- `check:a11y` tests pages as they load. Test menus and demos by hand with a keyboard.

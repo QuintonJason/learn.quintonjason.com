@@ -21,7 +21,10 @@
     "quebert-design-system": "^0.1.3"
   },
   "overrides": {
-    "yaml": "^2.9.0"
+    "yaml": "^2.9.0",
+    "css-what": "^8.1.0",
+    "domutils": "^4.1.2",
+    "css-select": "^7.0.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.9",

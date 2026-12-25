@@ -9,11 +9,12 @@ Needs Node 22.12 or newer. The default on Quinton's PC is Node 20, so run `nvm u
 ```sh
 npm run dev              # http://localhost:4321
 npm run qa               # type check, then build
+npm run check:links      # links and CSS variables; needs a build first
 npm run check:contrast   # needs a build first
 npm run check:a11y       # axe on every page; needs a build first
 ```
 
-There are no unit tests. Before opening a pull request, run `qa`, `check:contrast` and `check:a11y`; all three also run on GitHub. **Merging to `master` deploys the live site**, so work on a branch.
+There are no unit tests. Before opening a pull request, run `qa`, `check:links`, `check:contrast` and `check:a11y`; all four also run on GitHub. **Merging to `master` deploys the live site**, so work on a branch.
 
 ## Where content lives
 
@@ -29,7 +30,7 @@ Pages are generated from TypeScript data, so most content edits don't touch `.as
 | Files students download | `public/starters/` |
 
 - Lesson text supports only `` `code` `` and `[links](/path/)`. Other Markdown and HTML show up as plain text.
-- Slugs are public URLs and are used as links across the data files. Nothing checks internal links, so search for the old slug when you rename one.
+- Slugs are public URLs and are used as links across the data files. Search for the old slug when you rename one; `check:links` catches any link you miss.
 - Lessons with a letter in their number (`02B`) sort after all the plain numbers.
 - A new page in `src/pages/` must be added by hand to `staticPages` in `src/pages/sitemap-index.xml.ts`. Lessons and projects are added automatically.
 
@@ -47,7 +48,7 @@ Some demos keep their styles in the component and others in `src/styles/global.c
 ## Colors and styles
 
 - Use the variables in `src/styles/tokens.css`, which come from the `quebert-design-system` package. A color that should change across all of Quinton's sites belongs in Quebert, not here.
-- An undefined variable fails silently. This has already broken demo spacing, so check that a variable exists before using it.
+- An undefined variable fails silently in the browser. This has already broken demo spacing; `check:links` catches it.
 - Put `--color-brand-fill` behind text, never `--color-brand`, which is too light for white text (2.62:1).
 - Check every visual change in light and dark mode. New colors need a value in both.
 - `check:contrast` can't see text over images or gradients, or text that appears after a click. Check those by eye.

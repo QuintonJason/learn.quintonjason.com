@@ -13,7 +13,7 @@
       <a class="nav-lab__skip" href="#nav-lab-content" data-nav-skip>Skip to content</a>
 
       <header class="nav-lab__header">
-        <a class="nav-lab__brand" href="/">Student Site</a>
+        <a class="nav-lab__brand" href="#nav-lab-content">Student Site</a>
         <button
           class="nav-lab__toggle"
           type="button"
@@ -26,11 +26,12 @@
       </header>
 
       <nav class="nav-lab__nav" id="nav-lab-menu" aria-label="Primary" data-nav-region>
+        {/* These stay inside the demo, because the sample pages don't exist. */}
         <ul>
-          <li><a href="/" data-nav-link="home">Home</a></li>
-          <li><a href="/work/" data-nav-link="work" aria-current="page">Work</a></li>
-          <li><a href="/about/" data-nav-link="about">About</a></li>
-          <li><a href="/contact/" data-nav-link="contact">Contact</a></li>
+          <li><a href="#nav-lab-content" data-nav-link="home">Home</a></li>
+          <li><a href="#nav-lab-content" data-nav-link="work" aria-current="page">Work</a></li>
+          <li><a href="#nav-lab-content" data-nav-link="about">About</a></li>
+          <li><a href="#nav-lab-content" data-nav-link="contact">Contact</a></li>
         </ul>
       </nav>
 

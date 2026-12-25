@@ -4,6 +4,7 @@ import { createServer } from 'node:http';
 import path from 'node:path';
 import { chromium } from 'playwright-core';
 
+export const DIST = path.resolve(process.argv[2] ?? 'dist');
 const WORKERS = 4;
 
 const TYPES = {
@@ -60,14 +61,13 @@ async function launch() {
  * its styles can't be judged.
  */
 export async function visitBuiltPages(visit, contextOptions = {}) {
-  const dist = path.resolve(process.argv[2] ?? 'dist');
-  const pages = await findPages(dist);
+  const pages = await findPages(DIST);
   if (pages.length === 0) {
-    console.error(`No pages in ${dist}. Run "npm run build" first.`);
+    console.error(`No pages in ${DIST}. Run "npm run build" first.`);
     process.exit(1);
   }
 
-  const server = await serve(dist);
+  const server = await serve(DIST);
   const origin = `http://127.0.0.1:${server.address().port}`;
   const problems = new Set();
 

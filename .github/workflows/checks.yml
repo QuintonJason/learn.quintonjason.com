@@ -24,6 +24,8 @@ jobs:
       - run: npm ci
       - name: Type check and build
         run: npm run qa
+      - name: Internal links and CSS variables
+        run: npm run check:links
       - name: Text contrast in light and dark mode
         run: npm run check:contrast
       - name: Accessibility (axe) at desktop and phone widths

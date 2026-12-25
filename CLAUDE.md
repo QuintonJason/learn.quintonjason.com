@@ -4,7 +4,7 @@ Astro site for Quinton's ART 3020 web design course, live at learn.quintonjason.
 
 ## Commands
 
-Needs Node 22.12 or newer. The default on Quinton's PC is Node 20, so run `nvm use 24.13.1` first and `nvm use 20.20.0` afterward (the switch affects every terminal).
+Needs Node 22.23.4 or newer. The default on Quinton's PC is Node 20, so run `nvm use 24.13.1` first and `nvm use 20.20.0` afterward (the switch affects every terminal).
 
 ```sh
 npm run dev              # http://localhost:4321

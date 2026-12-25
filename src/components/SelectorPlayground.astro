@@ -85,6 +85,8 @@
   .selector-lab__code-grid {
     display: grid;
     gap: var(--space-4);
+    /* Lets long code scroll in its box instead of widening the page. */
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .selector-lab__code-grid h3 {

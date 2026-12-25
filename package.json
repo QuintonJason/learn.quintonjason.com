@@ -11,7 +11,8 @@
     "check": "astro check",
     "qa": "npm run check && npm run build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "check:contrast": "node scripts/check-contrast.mjs"
   },
   "dependencies": {
     "astro": "^6.4.4",
@@ -22,6 +23,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.9",
+    "playwright-core": "^1.66.1",
     "typescript": "^6.0.3"
   }
 }

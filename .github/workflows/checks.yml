@@ -24,3 +24,5 @@ jobs:
       - run: npm ci
       - name: Type check and build
         run: npm run qa
+      - name: Text contrast in light and dark mode
+        run: npm run check:contrast

@@ -19,6 +19,7 @@ npm run dev
 npm run check
 npm run build
 npm run qa
+npm run check:contrast
 npm run preview
 ```
 
@@ -36,6 +37,7 @@ Run the automated checks before pushing:
 
 ```sh
 npm run qa
+npm run check:contrast
 npm audit --audit-level=moderate
 ```
 

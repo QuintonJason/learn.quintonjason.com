@@ -130,7 +130,24 @@
   align-items: ${align};
   gap: ${gap};
 }`;
+
+      updateStageFocus();
     }
+
+    // Keyboard users can only scroll the stage if it can take focus.
+    function updateStageFocus() {
+      if (stage.scrollWidth > stage.clientWidth) {
+        stage.tabIndex = 0;
+        stage.setAttribute('role', 'group');
+        stage.setAttribute('aria-label', 'Flex items, scrollable');
+      } else {
+        stage.removeAttribute('tabindex');
+        stage.removeAttribute('role');
+        stage.removeAttribute('aria-label');
+      }
+    }
+
+    new ResizeObserver(updateStageFocus).observe(stage);
 
     Object.values(controls).forEach((control) => {
       control.addEventListener('input', updateFlexPlayground);

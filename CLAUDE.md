@@ -11,7 +11,7 @@ npm run dev              # http://localhost:4321
 npm run qa               # type check, then build
 npm run check:links      # links and CSS variables; needs a build first
 npm run check:contrast   # needs a build first
-npm run check:a11y       # axe on every page; needs a build first
+npm run check:a11y       # axe and sideways scrolling on every page; needs a build first
 ```
 
 There are no unit tests. Before opening a pull request, run `qa`, `check:links`, `check:contrast` and `check:a11y`; all four also run on GitHub. **Merging to `master` deploys the live site**, so work on a branch.

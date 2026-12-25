@@ -2435,8 +2435,15 @@
   border-radius: 8px;
   display: flex;
   min-height: 260px;
+  /* With a wide gap and no wrapping, the items scroll in here, not the page. */
+  overflow-x: auto;
   padding: 4.25rem 1rem 1rem;
   position: relative;
+}
+
+.flex-playground__stage:focus-visible {
+  outline: 3px solid var(--color-brand);
+  outline-offset: 3px;
 }
 
 .flex-playground__axis {
@@ -3131,6 +3138,11 @@
   margin: 0;
 }
 
+/* Long URLs wrap instead of widening the page on phones. */
+.project-requirements code {
+  overflow-wrap: anywhere;
+}
+
 .project-checklist {
   background: var(--color-surface-soft);
   border: 1px solid var(--color-brand);
@@ -3501,6 +3513,13 @@
 }
 
 @media (max-width: 560px) {
+  /* Small enough for all five to fit in a row on a phone. */
+  .flex-playground__item {
+    font-size: 1.1rem;
+    min-inline-size: 2.25rem;
+    padding: 0.5rem;
+  }
+
   .site-header {
     position: static;
   }

@@ -165,10 +165,10 @@ const nextProject = projects[currentIndex + 1];
         <section class="project-brief-section">
           <h2>Rubric</h2>
           <p>Use these quality levels to understand what stronger work looks like without tying the brief to a specific point scale.</p>
-          <div class="project-rubric" role="list">
+          <div class="project-rubric">
             {
               project.rubric.map((item) => (
-                <article role="listitem">
+                <article>
                   <h3>{item.category}</h3>
                   <dl class="rubric-scale">
                     <div class="rubric-scale__level rubric-scale__level--strong">

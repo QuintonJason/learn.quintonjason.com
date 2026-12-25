@@ -245,6 +245,26 @@ const imageUrl = new URL(image, Astro.site ?? Astro.url).toString();
           block.parentNode?.insertBefore(wrapper, block);
           wrapper.append(button, block, status);
 
+          // Code that scrolls sideways needs a tab stop, so the arrow keys can
+          // scroll it. Code that fits doesn't get one.
+          const syncTabStop = () => {
+            if (block.scrollWidth > block.clientWidth) {
+              block.tabIndex = 0;
+              block.setAttribute('role', 'group');
+              block.setAttribute('aria-label', 'Code example');
+            } else {
+              block.removeAttribute('tabindex');
+              block.removeAttribute('role');
+              block.removeAttribute('aria-label');
+            }
+          };
+          new ResizeObserver(syncTabStop).observe(block);
+          new MutationObserver(syncTabStop).observe(code, {
+            characterData: true,
+            childList: true,
+            subtree: true,
+          });
+
           button.addEventListener('click', async () => {
             const text = code.textContent ?? '';
 

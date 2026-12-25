@@ -9,25 +9,13 @@
  * It can't judge text over images or gradients (counted as "skipped"), text that
  * only appears after a click, or elements faded with `opacity`.
  */
-import { readFile, readdir } from 'node:fs/promises';
-import { createServer } from 'node:http';
-import path from 'node:path';
-import { chromium } from 'playwright-core';
+import { visitBuiltPages } from './built-site.mjs';
 
-const DIST = path.resolve(process.argv[2] ?? 'dist');
 const THEMES = ['light', 'dark'];
-const WORKERS = 4;
 
 // Decorative icons on the theme toggle: they sit on a sliding ::before circle,
 // so the background measured behind them isn't the one people see.
 const IGNORE = '.theme-toggle__sun, .theme-toggle__moon';
-
-const TYPES = {
-  '.html': 'text/html',
-  '.css': 'text/css',
-  '.js': 'text/javascript',
-  '.svg': 'image/svg+xml',
-};
 
 /** Runs in the page. Returns the text that fails, plus how much was measured. */
 function measure({ theme, hover, ignore }) {
@@ -127,106 +115,37 @@ function measure({ theme, hover, ignore }) {
   return { failures, measured, skipped };
 }
 
-async function findPages() {
-  const files = await readdir(DIST, { recursive: true }).catch(() => []);
-  return (
-    files
-      .map((file) => file.replaceAll('\\', '/'))
-      // Starters are downloads for students, not pages of this site.
-      .filter((file) => file.endsWith('.html') && !file.startsWith('starters/'))
-      .map((file) => `/${file.replace(/(^|\/)index\.html$/, '$1')}`)
-      .sort()
-  );
-}
-
-const server = createServer(async (request, response) => {
-  const { pathname } = new URL(request.url ?? '/', 'http://localhost');
-  let file = path.join(DIST, decodeURIComponent(pathname));
-  if (pathname.endsWith('/')) file = path.join(file, 'index.html');
-  try {
-    const body = await readFile(file);
-    response.setHeader('content-type', TYPES[path.extname(file)] ?? 'application/octet-stream');
-    response.end(body);
-  } catch {
-    response.statusCode = 404;
-    response.end();
-  }
-});
-
-async function launch() {
-  for (const channel of ['chrome', 'msedge']) {
-    try {
-      return await chromium.launch({ channel });
-    } catch (error) {
-      if (!/not found|doesn't exist/i.test(error.message)) throw error;
-    }
-  }
-  throw new Error('Install Chrome or Edge to run the contrast check.');
-}
-
-const pages = await findPages();
-if (pages.length === 0) {
-  console.error(`No pages in ${DIST}. Run "npm run build" first.`);
-  process.exit(1);
-}
-
-await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
-const origin = `http://127.0.0.1:${server.address().port}`;
-const browser = await launch();
-
 const failures = new Map();
-const problems = [];
+const unmeasured = [];
 let measured = 0;
 let skipped = 0;
 
-async function worker(queue) {
-  const context = await browser.newContext({ viewport: { width: 1200, height: 900 } });
-  // Keep the check offline, so it doesn't depend on fonts or other sites.
-  await context.route(
-    (url) => url.origin !== origin,
-    (route) => route.abort()
-  );
-  const page = await context.newPage();
-  page.on('response', (response) => {
-    const isStyle = response.request().resourceType() === 'stylesheet';
-    if (isStyle && !response.ok()) problems.push(`Stylesheet missing: ${response.url()}`);
-  });
-
-  for (let pathname = queue.shift(); pathname; pathname = queue.shift()) {
-    for (const theme of THEMES) {
-      await page.goto(origin + pathname);
-      for (const hover of [false, true]) {
-        const result = await page.evaluate(measure, { theme, hover, ignore: IGNORE });
-        measured += result.measured;
-        skipped += result.skipped;
-        if (result.measured === 0) problems.push(`No text measured: ${pathname} (${theme})`);
-        for (const failure of result.failures) {
-          const key = [theme, failure.where, failure.colors].join('|');
-          const entry = failures.get(key) ?? { ...failure, theme, hoverOnly: hover, on: new Set() };
-          if (!hover) entry.hoverOnly = false;
-          entry.on.add(pathname);
-          failures.set(key, entry);
-        }
+const { pages, problems } = await visitBuiltPages(async ({ page, pathname, url }) => {
+  for (const theme of THEMES) {
+    await page.goto(url);
+    for (const hover of [false, true]) {
+      const result = await page.evaluate(measure, { theme, hover, ignore: IGNORE });
+      measured += result.measured;
+      skipped += result.skipped;
+      if (result.measured === 0) unmeasured.push(`No text measured: ${pathname} (${theme})`);
+      for (const failure of result.failures) {
+        const key = [theme, failure.where, failure.colors].join('|');
+        const entry = failures.get(key) ?? { ...failure, theme, hoverOnly: hover, on: new Set() };
+        if (!hover) entry.hoverOnly = false;
+        entry.on.add(pathname);
+        failures.set(key, entry);
       }
     }
   }
-  await context.close();
-}
-
-try {
-  const queue = [...pages];
-  await Promise.all(Array.from({ length: WORKERS }, () => worker(queue)));
-} finally {
-  await browser.close();
-  server.close();
-}
+});
+for (const problem of unmeasured) problems.add(problem);
 
 console.log(
   `Checked ${pages.length} pages in light and dark mode, with and without hover: ` +
     `${measured} text measurements, ${skipped} skipped over images or gradients.`
 );
 
-for (const problem of new Set(problems)) console.error(problem);
+for (const problem of problems) console.error(problem);
 
 const sorted = [...failures.values()].sort((a, b) => a.ratio - b.ratio);
 for (const { theme, hoverOnly, where, colors, ratio, needed, on } of sorted) {
@@ -240,8 +159,8 @@ for (const { theme, hoverOnly, where, colors, ratio, needed, on } of sorted) {
   );
 }
 
-if (sorted.length > 0 || problems.length > 0) {
-  console.error(`\nContrast check failed: ${sorted.length + problems.length} problem(s).`);
+if (sorted.length > 0 || problems.size > 0) {
+  console.error(`\nContrast check failed: ${sorted.length + problems.size} problem(s).`);
   process.exitCode = 1;
 } else {
   console.log('All text passes WCAG AA contrast.');

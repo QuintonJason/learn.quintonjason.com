@@ -4001,3 +4001,9 @@
   max-width: 100%;
   overflow-x: auto;
 }
+
+/* Drawn inside the edge, because .code-copy hides anything outside it. */
+.code-copy pre:focus-visible {
+  outline: 3px solid var(--color-brand);
+  outline-offset: -3px;
+}

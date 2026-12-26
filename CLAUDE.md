@@ -16,6 +16,8 @@ npm run check:a11y       # axe and sideways scrolling on every page; needs a bui
 
 There are no unit tests. Before opening a pull request, run `qa`, `check:links`, `check:contrast` and `check:a11y`; all four also run on GitHub. **Merging to `master` deploys the live site**, so work on a branch.
 
+If the change touches styles, markup or Quebert tokens, also run the `design-review` skill once the checks pass, before opening the pull request and without being asked. Fix or report what it finds, and say in the summary that it ran. It's Quinton's personal skill, so if it isn't available (in a cloud session, for example), say it was skipped.
+
 ## Where content lives
 
 Pages are generated from TypeScript data, so most content edits don't touch `.astro` files.

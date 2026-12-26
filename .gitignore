@@ -1,5 +1,6 @@
 # build output
 dist/
+visual-diff/
 # generated types
 .astro/
 

@@ -14,7 +14,7 @@ const TYPES = {
   '.svg': 'image/svg+xml',
 };
 
-async function findPages(dist) {
+export async function findPages(dist) {
   const files = await readdir(dist, { recursive: true }).catch(() => []);
   return (
     files
@@ -44,7 +44,7 @@ function serve(dist) {
 }
 
 /** Uses the Chrome or Edge already installed on the machine. */
-async function launch() {
+export async function launch() {
   for (const channel of ['chrome', 'msedge']) {
     try {
       return await chromium.launch({ channel });
@@ -56,18 +56,19 @@ async function launch() {
 }
 
 /**
- * Calls `visit({ page, pathname, url })` for every built page, a few at a time.
+ * Calls `visit({ page, pathname, url })` for every built page, a few at a time,
+ * or for the ones in `only`.
  * Returns the pages, plus any stylesheets that failed to load: a page without
  * its styles can't be judged.
  */
-export async function visitBuiltPages(visit, contextOptions = {}) {
-  const pages = await findPages(DIST);
+export async function visitBuiltPages(visit, contextOptions = {}, { dist = DIST, only } = {}) {
+  const pages = await findPages(dist);
   if (pages.length === 0) {
-    console.error(`No pages in ${DIST}. Run "npm run build" first.`);
+    console.error(`No pages in ${dist}. Run "npm run build" first.`);
     process.exit(1);
   }
 
-  const server = await serve(DIST);
+  const server = await serve(dist);
   const origin = `http://127.0.0.1:${server.address().port}`;
   const problems = new Set();
 
@@ -95,7 +96,7 @@ export async function visitBuiltPages(visit, contextOptions = {}) {
   let browser;
   try {
     browser = await launch();
-    const queue = [...pages];
+    const queue = pages.filter((pathname) => !only || only.has(pathname));
     await Promise.all(Array.from({ length: WORKERS }, () => worker(browser, queue)));
   } finally {
     await browser?.close();

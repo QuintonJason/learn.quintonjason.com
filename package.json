@@ -14,7 +14,8 @@
     "astro": "astro",
     "check:contrast": "node scripts/check-contrast.mjs",
     "check:a11y": "node scripts/check-a11y.mjs",
-    "check:links": "node scripts/check-links.mjs"
+    "check:links": "node scripts/check-links.mjs",
+    "check:visual": "node scripts/check-visual.mjs dist"
   },
   "dependencies": {
     "astro": "^7.5.2",

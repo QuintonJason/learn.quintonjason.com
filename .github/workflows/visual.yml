@@ -1,0 +1,43 @@
+name: Visual comparison
+
+# Shows which pages a pull request changes the look of. It only reports: the
+# "checks" job in checks.yml is what a merge depends on.
+on:
+  pull_request:
+    paths-ignore:
+      - "**.md"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: visual-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The pull request merged into master, plus master itself (HEAD^1).
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.24.0"
+          cache: npm
+      - name: Build this pull request
+        run: npm ci && npm run build
+      - name: Build master
+        run: |
+          git worktree add ../before HEAD^1
+          cd ../before && npm ci && npm run build
+      - name: Compare every page
+        run: npm run check:visual -- ../before/dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: visual-diff
+          path: visual-diff
+          if-no-files-found: ignore
+          retention-days: 14

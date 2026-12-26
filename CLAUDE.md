@@ -53,3 +53,4 @@ Some demos keep their styles in the component and others in `src/styles/global.c
 - Check every visual change in light and dark mode. New colors need a value in both.
 - `check:contrast` can't see text over images or gradients, or text that appears after a click. Check those by eye.
 - `check:a11y` tests pages as they load. Test menus and demos by hand with a keyboard.
+- `npm run check:visual -- <other build's dist>` compares how every page looks in two builds. GitHub runs it on each pull request against `master` and attaches images. It only reports, so read the list: a page you didn't mean to change is a bug.

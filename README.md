@@ -54,4 +54,4 @@ Manual review checklist:
 - Project starter files open correctly and support the project briefs.
 - Mobile layouts have no horizontal overflow at narrow widths.
 - Focus states are visible on navigation, buttons, filters, cards, form fields, and demo controls.
-- `sitemap-index.xml`, `robots.txt`, favicon, manifest, and social image are present in the production build.
+- `sitemap-index.xml`, `llms.txt`, `robots.txt`, favicon, manifest, and social image are present in the production build.

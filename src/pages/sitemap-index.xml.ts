@@ -1,25 +1,11 @@
 import { lessons } from '../data/lessons';
 import { projects } from '../data/projects';
+import { staticPages } from '../data/staticPages';
 
 const siteUrl = 'https://learn.quintonjason.com';
 
-const staticPages = [
-  '/',
-  '/start-here/',
-  '/modules/',
-  '/lessons/',
-  '/projects/',
-  '/debugging/',
-  '/resources/',
-  '/project-planner/',
-  '/accessibility-checklist/',
-  '/qa-checklist/',
-  '/how-to-submit/',
-  '/im-behind/',
-];
-
 const urls = [
-  ...staticPages,
+  ...staticPages.map(({ path }) => path),
   ...lessons.map((lesson) => `/lessons/${lesson.slug}/`),
   ...projects.map((project) => `/projects/${project.slug}/`),
 ];

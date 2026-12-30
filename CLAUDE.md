@@ -34,7 +34,7 @@ Pages are generated from TypeScript data, so most content edits don't touch `.as
 - Lesson text supports only `` `code` `` and `[links](/path/)`. Other Markdown and HTML show up as plain text.
 - Slugs are public URLs and are used as links across the data files. Search for the old slug when you rename one; `check:links` catches any link you miss.
 - Lessons with a letter in their number (`02B`) sort after all the plain numbers.
-- A new page in `src/pages/` must be added by hand to `staticPages` in `src/pages/sitemap-index.xml.ts`. Lessons and projects are added automatically.
+- A new page in `src/pages/` must be added by hand to `src/data/staticPages.ts`, which feeds the sitemap and `llms.txt`. Lessons and projects are added automatically.
 
 ## Interactive demos
 

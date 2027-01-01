@@ -91,7 +91,7 @@
   background: var(--color-surface-soft);
   color: var(--color-ink);
   font-size: 0.82rem;
-  letter-spacing: 0.04em;
+  letter-spacing: var(--letter-spacing-wide);
   text-transform: uppercase;
 }
 
@@ -127,7 +127,7 @@
   font-weight: 900;
   inset-block-start: 0.75rem;
   inset-inline-end: 0.75rem;
-  letter-spacing: 0.04em;
+  letter-spacing: var(--letter-spacing-wide);
   padding: var(--space-1-5) var(--space-2-5);
   position: absolute;
   text-transform: uppercase;
@@ -204,7 +204,7 @@
   color: var(--color-ink);
   font-size: 0.82rem;
   font-weight: 800;
-  letter-spacing: 0.04em;
+  letter-spacing: var(--letter-spacing-wide);
   text-transform: uppercase;
   text-decoration: none;
 }
@@ -225,7 +225,7 @@
   font: inherit;
   font-size: 0.82rem;
   font-weight: 900;
-  letter-spacing: 0.04em;
+  letter-spacing: var(--letter-spacing-wide);
   padding: var(--space-2) var(--space-3);
   text-transform: uppercase;
 }
@@ -342,7 +342,7 @@
 .lede {
   color: var(--color-text);
   font-size: clamp(1.12rem, 2vw, 1.35rem);
-  line-height: 1.65;
+  line-height: var(--line-height-relaxed);
   margin-top: var(--space-5-5);
   max-width: 720px;
 }
@@ -402,7 +402,7 @@
   color: var(--color-muted);
   font-size: 0.78rem;
   font-weight: 900;
-  letter-spacing: 0.08em;
+  letter-spacing: var(--letter-spacing-widest);
   text-transform: uppercase;
 }
 
@@ -437,7 +437,7 @@
   font: inherit;
   font-size: 0.8rem;
   font-weight: 900;
-  letter-spacing: 0.04em;
+  letter-spacing: var(--letter-spacing-wide);
   padding: var(--space-2) var(--space-3);
   text-transform: uppercase;
 }
@@ -499,7 +499,7 @@
   font-size: 0.72rem;
   font-weight: 900;
   justify-self: start;
-  letter-spacing: 0.04em;
+  letter-spacing: var(--letter-spacing-wide);
   padding: var(--space-1) var(--space-2);
   text-transform: uppercase;
 }
@@ -513,7 +513,7 @@
   font-size: 0.72rem;
   font-weight: 900;
   justify-self: start;
-  letter-spacing: 0.04em;
+  letter-spacing: var(--letter-spacing-wide);
   padding: var(--space-1) var(--space-2);
   text-transform: uppercase;
 }
@@ -544,7 +544,7 @@
   font-size: 0.72rem;
   font-weight: 900;
   justify-self: start;
-  letter-spacing: 0.04em;
+  letter-spacing: var(--letter-spacing-wide);
   padding: var(--space-1) var(--space-2);
   text-transform: uppercase;
 }
@@ -567,7 +567,7 @@
   font-size: 0.78rem;
   font-weight: 900;
   gap: var(--space-1-5) var(--space-3);
-  letter-spacing: 0.04em;
+  letter-spacing: var(--letter-spacing-wide);
   text-transform: uppercase;
 }
 
@@ -585,7 +585,7 @@
   color: var(--color-brand-dark);
   font-size: 0.8rem;
   font-weight: 800;
-  letter-spacing: 0.04em;
+  letter-spacing: var(--letter-spacing-wide);
   text-transform: uppercase;
 }
 
@@ -688,7 +688,7 @@
   color: var(--color-muted);
   font-size: 0.78rem;
   font-weight: 900;
-  letter-spacing: 0.04em;
+  letter-spacing: var(--letter-spacing-wide);
   text-transform: uppercase;
 }
 
@@ -696,7 +696,7 @@
   color: var(--color-ink);
   font-family: var(--font-display);
   font-size: 1.25rem;
-  line-height: 1.2;
+  line-height: var(--line-height-tight);
 }
 
 .help-path-grid {
@@ -754,7 +754,7 @@
   display: inline-block;
   font-size: 0.84rem;
   font-weight: 800;
-  letter-spacing: 0.04em;
+  letter-spacing: var(--letter-spacing-wide);
   padding: var(--space-3) var(--space-4);
   text-decoration: none;
   text-transform: uppercase;
@@ -851,7 +851,7 @@
   color: var(--color-muted);
   font-size: 0.7rem;
   font-weight: 900;
-  letter-spacing: 0.04em;
+  letter-spacing: var(--letter-spacing-wide);
   text-transform: uppercase;
 }
 
@@ -878,7 +878,7 @@
   color: var(--color-muted);
   font-size: 0.85rem;
   font-weight: 900;
-  letter-spacing: 0.04em;
+  letter-spacing: var(--letter-spacing-wide);
   text-transform: uppercase;
 }
 
@@ -892,7 +892,7 @@
   color: var(--color-brand-dark);
   font-size: 0.82rem;
   font-weight: 900;
-  letter-spacing: 0.04em;
+  letter-spacing: var(--letter-spacing-wide);
   text-transform: uppercase;
 }
 
@@ -1127,7 +1127,7 @@
   color: var(--color-brand-dark);
   font-size: 0.78rem;
   font-weight: 900;
-  letter-spacing: 0.04em;
+  letter-spacing: var(--letter-spacing-wide);
   padding-top: var(--space-0-5);
 }
 
@@ -1184,7 +1184,7 @@
   font-size: 0.72rem;
   font-weight: 900;
   gap: var(--space-2);
-  letter-spacing: 0.04em;
+  letter-spacing: var(--letter-spacing-wide);
   padding: var(--space-3);
   text-transform: uppercase;
 }
@@ -1299,7 +1299,7 @@
   color: var(--color-brand-dark);
   font-size: 0.8rem;
   font-weight: 900;
-  letter-spacing: 0.04em;
+  letter-spacing: var(--letter-spacing-wide);
   text-transform: uppercase;
 }
 
@@ -1495,7 +1495,7 @@
   font-size: 0.75rem;
   font-weight: 900;
   justify-content: space-between;
-  letter-spacing: 0.04em;
+  letter-spacing: var(--letter-spacing-wide);
   padding: var(--space-2) var(--space-3);
   text-transform: uppercase;
 }
@@ -1940,7 +1940,7 @@
   font-size: 0.75rem;
   font-weight: 900;
   justify-content: space-between;
-  letter-spacing: 0.04em;
+  letter-spacing: var(--letter-spacing-wide);
   padding: var(--space-2) var(--space-3);
   text-transform: uppercase;
 }
@@ -1994,7 +1994,7 @@
   color: var(--color-muted);
   font-size: 0.72rem;
   font-weight: 900;
-  letter-spacing: 0.04em;
+  letter-spacing: var(--letter-spacing-wide);
   text-transform: uppercase;
 }
 
@@ -2128,7 +2128,7 @@
   color: var(--color-ink);
   font-size: 0.82rem;
   font-weight: 900;
-  letter-spacing: 0.04em;
+  letter-spacing: var(--letter-spacing-wide);
   text-decoration: none;
   text-transform: uppercase;
 }
@@ -2268,7 +2268,7 @@
   color: var(--color-brand-dark);
   font-size: 0.9rem;
   font-weight: 900;
-  letter-spacing: 0.04em;
+  letter-spacing: var(--letter-spacing-wide);
   text-transform: uppercase;
 }
 
@@ -2460,7 +2460,7 @@
   display: inline-flex;
   font-size: 0.72rem;
   font-weight: 800;
-  letter-spacing: 0.04em;
+  letter-spacing: var(--letter-spacing-wide);
   padding: var(--space-1) var(--space-2);
   position: absolute;
   text-transform: uppercase;
@@ -2579,7 +2579,7 @@
   font-weight: 800;
   inset-block-start: 0.35rem;
   inset-inline-start: 0.35rem;
-  letter-spacing: 0.04em;
+  letter-spacing: var(--letter-spacing-wide);
   padding: var(--space-1) var(--space-2);
   position: absolute;
   text-transform: uppercase;
@@ -2685,7 +2685,7 @@
   color: var(--color-brand-dark);
   font-size: 0.78rem;
   font-weight: 900;
-  letter-spacing: 0.06em;
+  letter-spacing: var(--letter-spacing-wider);
 }
 
 .debug-principles h2 {
@@ -2830,7 +2830,7 @@
   color: var(--color-brand-dark);
   font-size: 0.78rem;
   font-weight: 900;
-  letter-spacing: 0.06em;
+  letter-spacing: var(--letter-spacing-wider);
   text-transform: uppercase;
 }
 
@@ -2838,7 +2838,7 @@
   color: var(--color-ink);
   font-family: var(--font-display);
   font-size: 1.2rem;
-  line-height: 1.2;
+  line-height: var(--line-height-tight);
 }
 
 .module-index__list small {
@@ -2932,7 +2932,7 @@
   color: var(--color-accent);
   font-size: 0.78rem;
   font-weight: 900;
-  letter-spacing: 0.08em;
+  letter-spacing: var(--letter-spacing-widest);
   text-transform: uppercase;
 }
 
@@ -2988,7 +2988,7 @@
   color: var(--color-brand-dark);
   font-size: 0.78rem;
   font-weight: 900;
-  letter-spacing: 0.04em;
+  letter-spacing: var(--letter-spacing-wide);
   text-transform: uppercase;
 }
 
@@ -2996,7 +2996,7 @@
   color: var(--color-ink);
   font-family: var(--font-display);
   font-size: 1.12rem;
-  line-height: 1.2;
+  line-height: var(--line-height-tight);
 }
 
 .mini-card small {
@@ -3074,7 +3074,7 @@
   color: var(--color-muted);
   font-size: 0.7rem;
   font-weight: 900;
-  letter-spacing: 0.04em;
+  letter-spacing: var(--letter-spacing-wide);
   text-transform: uppercase;
 }
 
@@ -3117,7 +3117,7 @@
   color: var(--color-accent);
   font-size: 0.72rem;
   font-weight: 900;
-  letter-spacing: 0.06em;
+  letter-spacing: var(--letter-spacing-wider);
   text-transform: uppercase;
 }
 
@@ -3258,7 +3258,7 @@
   color: var(--color-accent);
   font-size: 0.72rem;
   font-weight: 900;
-  letter-spacing: 0.06em;
+  letter-spacing: var(--letter-spacing-wider);
   text-transform: uppercase;
 }
 
@@ -3284,7 +3284,7 @@
   color: var(--color-accent);
   font-size: 0.72rem;
   font-weight: 900;
-  letter-spacing: 0.06em;
+  letter-spacing: var(--letter-spacing-wider);
   text-transform: uppercase;
 }
 

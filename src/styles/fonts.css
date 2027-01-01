@@ -1,0 +1,21 @@
+/*
+ * The font files for --font-sans and --font-display. Named to match Quebert's
+ * font lists, which is why this doesn't import the packages' own CSS: they call
+ * these "Inter Variable" and "Montserrat Variable".
+ * BaseLayout.astro preloads the same two files.
+ */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2") format("woff2");
+}

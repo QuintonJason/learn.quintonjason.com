@@ -1,6 +1,8 @@
 ---
 import '../styles/global.css';
 import { ClientRouter } from 'astro:transitions';
+import interUrl from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import montserratUrl from '@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2?url';
 
 const {
   title = 'Learn Web Design With Quinton Jason',
@@ -22,6 +24,8 @@ const imageUrl = new URL(image, Astro.site ?? Astro.url).toString();
     <meta name="author" content="Quinton Jason" />
     <meta name="theme-color" content="#41b649" data-theme-color />
     <meta name="color-scheme" content="light dark" />
+    <link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={montserratUrl} as="font" type="font/woff2" crossorigin />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="256x256" href="/favicon-256.png" />

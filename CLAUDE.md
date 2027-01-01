@@ -51,6 +51,7 @@ Some demos keep their styles in the component and others in `src/styles/global.c
 
 - Use the variables in `src/styles/tokens.css`, which come from the `quebert-design-system` package. A color that should change across all of Quinton's sites belongs in Quebert, not here.
 - An undefined variable fails silently in the browser. This has already broken demo spacing; `check:links` catches it.
+- Inter and Montserrat are self-hosted: `src/styles/fonts.css` loads them and `BaseLayout.astro` preloads them. The files cover basic Latin only; other characters use a fallback font.
 - Put `--color-brand-fill` behind text, never `--color-brand`, which is too light for white text (2.62:1).
 - Check every visual change in light and dark mode. New colors need a value in both.
 - `check:contrast` can't see text over images or gradients, or text that appears after a click. Check those by eye.
